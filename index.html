@@ -1,58 +1,1078 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#030914">
+<title>ECHO | Intelligence System</title>
+
+<style>
+:root {
+  --cyan:#35dfff;
+  --blue:#087cff;
+  --green:#61ffbd;
+  --bg:#030914;
+  --panel:rgba(7,22,40,.88);
+  --line:rgba(53,223,255,.25);
+  --muted:#7895aa;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  color:#e8faff;
+  background:
+    radial-gradient(ellipse at 50% 35%,#102e4c 0%,transparent 55%),
+    linear-gradient(140deg,#020711,#071728 55%,#020711);
+  font-family:Arial,sans-serif;
+  overflow-x:hidden;
+}
+
+body:before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.12;
+  background-image:
+    linear-gradient(rgba(53,223,255,.18) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(53,223,255,.18) 1px,transparent 1px);
+  background-size:45px 45px;
+}
+
+header {
+  position:relative;
+  z-index:2;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:25px 5%;
+  border-bottom:1px solid var(--line);
+  background:rgba(2,8,18,.8);
+}
+
+.logo {
+  font-size:27px;
+  font-weight:900;
+  letter-spacing:9px;
+  color:var(--cyan);
+  text-shadow:0 0 20px var(--cyan);
+}
+
+.logo small {
+  display:block;
+  margin-top:7px;
+  font-size:9px;
+  letter-spacing:4px;
+  color:var(--muted);
+}
+
+.system-status {
+  color:var(--green);
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.dot {
+  display:inline-block;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 12px var(--green);
+  margin-right:8px;
+}
+
+main {
+  position:relative;
+  z-index:1;
+  max-width:1450px;
+  margin:auto;
+  padding:35px 4% 60px;
+}
+
+.topline {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:3px;
+  margin-bottom:30px;
+}
+
+.clock {
+  font-size:18px;
+  color:var(--cyan);
+  letter-spacing:2px;
+}
+
+.dashboard {
+  display:grid;
+  grid-template-columns:1fr 1.5fr 1fr;
+  gap:22px;
+}
+
+.panel {
+  position:relative;
+  padding:25px;
+  min-width:0;
+  border:1px solid var(--line);
+  background:var(--panel);
+  box-shadow:inset 0 0 35px rgba(0,150,255,.04);
+  overflow:hidden;
+}
+
+.panel:before {
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:65px;
+  height:2px;
+  background:var(--cyan);
+  box-shadow:0 0 15px var(--cyan);
+}
+
+.panel-title {
+  color:var(--cyan);
+  font-size:10px;
+  letter-spacing:3px;
+  margin-bottom:22px;
+}
+
+.center {
+  min-height:510px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
 .core {
- width:220px;
- height:220px;
- border-radius:50%;
- margin:35px auto 20px;
- display:flex;
- align-items:center;
- justify-content:center;
- background:radial-gradient(circle,
- #b9f5ff 0%,
- #39caff 12%,
- #0876b9 35%,
- #06315b 65%,
- #020b19 100%);
- box-shadow:0 0 25px #079ce8,0 0 65px #0874bd,
- inset 0 0 25px #a5f0ff;
- transition:transform .5s ease,box-shadow .5s ease;
- animation:orbFloat 3s ease-in-out infinite;
+  width:260px;
+  height:260px;
+  position:relative;
+  display:grid;
+  place-items:center;
+  margin:15px auto 28px;
 }
 
-.core-inner {
- width:170px;
- height:170px;
- border-radius:50%;
- border:1px solid #65dfff;
- background:radial-gradient(circle at 35% 30%,
- #a7f1ff,#138bd1 35%,#032448 75%);
- box-shadow:inset 0 0 35px #7ceaff;
- display:flex;
- align-items:center;
- justify-content:center;
+.ring {
+  position:absolute;
+  inset:0;
+  border:2px solid rgba(53,223,255,.55);
+  border-radius:50%;
+  box-shadow:0 0 25px rgba(53,223,255,.16);
 }
 
-.wave {
- font-size:0;
+.ring.one { animation:spin 15s linear infinite; }
+
+.ring.two {
+  inset:18px;
+  border-style:dashed;
+  animation:spin 10s linear infinite reverse;
 }
 
-.wave::before {
- content:"";
- display:block;
- width:65px;
- height:65px;
- border-radius:50%;
- background:radial-gradient(circle,#ffffff,#8ceaff 35%,#168bdb 75%);
- box-shadow:0 0 25px #a4efff;
+.ring.three {
+  inset:42px;
+  border-color:rgba(8,124,255,.8);
+  animation:pulse 2.5s infinite;
 }
 
-.core.talking {
- transform:scale(1.22);
- box-shadow:0 0 45px #18caff,0 0 100px #0874ff,
- inset 0 0 45px #ffffff;
+.core-center {
+  width:115px;
+  height:115px;
+  border-radius:50%;
+  background:radial-gradient(circle,#e8ffff 0%,#35dfff 17%,#087cff 52%,#031329 78%);
+  box-shadow:0 0 35px var(--cyan),0 0 100px var(--blue);
+  animation:breathe 3s ease-in-out infinite;
 }
 
-@keyframes orbFloat {
- 0%,100% { transform:scale(1); }
- 50% { transform:scale(1.04); }
+.core.talking .core-center {
+  animation:speaking .35s ease-in-out infinite alternate;
+  box-shadow:0 0 50px var(--cyan),0 0 130px var(--blue);
 }
+
+.core.listening .ring {
+  border-color:var(--green);
+  box-shadow:0 0 25px var(--green);
+}
+
+.core.listening .core-center {
+  background:radial-gradient(circle,#eafff5,#61ffbd 30%,#087cff 75%);
+}
+
+@keyframes spin { to { transform:rotate(360deg); } }
+@keyframes pulse { 50% { transform:scale(1.08);opacity:.5; } }
+@keyframes breathe { 50% { transform:scale(1.08); } }
+@keyframes speaking { to { transform:scale(1.22); } }
+
+.core-label {
+  font-size:12px;
+  letter-spacing:7px;
+  color:var(--cyan);
+}
+
+.core-subtitle {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:12px;
+}
+
+.metric {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:16px 0;
+  border-bottom:1px solid rgba(53,223,255,.12);
+  font-size:11px;
+}
+
+.metric span:first-child { color:var(--muted); }
+.metric span:last-child { color:var(--cyan); }
+
+button {
+  color:var(--cyan);
+  background:rgba(53,223,255,.08);
+  border:1px solid var(--cyan);
+  padding:13px 16px;
+  cursor:pointer;
+  letter-spacing:1px;
+  transition:.2s;
+}
+
+button:active { transform:scale(.97); }
+
+button:hover {
+  background:rgba(53,223,255,.2);
+  box-shadow:0 0 15px rgba(53,223,255,.2);
+}
+
+.primary {
+  width:100%;
+  padding:16px;
+  color:#00101b;
+  background:linear-gradient(90deg,#087cff,#35dfff);
+  border:none;
+  font-weight:bold;
+  box-shadow:0 0 20px rgba(53,223,255,.2);
+}
+
+.permission-button {
+  width:100%;
+  padding:16px;
+  color:#001b13;
+  background:linear-gradient(90deg,#36d99a,#61ffbd);
+  border:none;
+  font-weight:bold;
+  box-shadow:0 0 20px rgba(97,255,189,.15);
+}
+
+.permission-help {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+  margin-top:15px;
+}
+
+.permission-message {
+  color:var(--cyan);
+  font-size:11px;
+  line-height:1.6;
+  margin-top:12px;
+  overflow-wrap:anywhere;
+}
+
+.messages {
+  height:230px;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+}
+
+.message {
+  max-width:90%;
+  padding:13px;
+  background:rgba(53,223,255,.06);
+  border-left:2px solid var(--cyan);
+  font-size:13px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+
+.message.user {
+  align-self:flex-end;
+  border-left:0;
+  border-right:2px solid #a99aff;
+  background:rgba(169,154,255,.08);
+}
+
+.sender {
+  font-size:9px;
+  color:var(--cyan);
+  letter-spacing:2px;
+  margin-bottom:5px;
+}
+
+.message.user .sender { color:#b8aaff; }
+
+.task-input,.input-row {
+  display:flex;
+  gap:8px;
+  margin-top:15px;
+}
+
+input {
+  min-width:0;
+  flex:1;
+  padding:14px;
+  color:white;
+  background:rgba(0,0,0,.35);
+  border:1px solid var(--line);
+  outline:none;
+}
+
+input:focus { border-color:var(--cyan); }
+
+.task {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:13px 0;
+  border-bottom:1px solid rgba(53,223,255,.12);
+  font-size:12px;
+}
+
+.task.done {
+  opacity:.45;
+  text-decoration:line-through;
+}
+
+.task button {
+  padding:5px 9px;
+  color:#ff8585;
+  border-color:#ff8585;
+}
+
+.lower {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px;
+  margin-top:22px;
+}
+
+.chat { grid-column:1/-1; }
+
+.footer {
+  text-align:center;
+  color:#456579;
+  padding:30px 10px;
+  font-size:9px;
+  letter-spacing:3px;
+}
+
+#activation {
+  position:fixed;
+  z-index:20;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:25px;
+  background:rgba(1,6,15,.97);
+  cursor:pointer;
+}
+
+.activation-inner { max-width:400px; }
+
+.activation-core {
+  width:125px;
+  height:125px;
+  margin:0 auto 35px;
+  border-radius:50%;
+  background:radial-gradient(circle,#efffff,#35dfff 25%,#087cff 60%,#031329 80%);
+  box-shadow:0 0 40px var(--cyan),0 0 100px var(--blue);
+  animation:breathe 2s infinite;
+}
+
+.activation-title {
+  color:var(--cyan);
+  font-size:25px;
+  letter-spacing:7px;
+}
+
+.activation-text {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+  margin-top:18px;
+  letter-spacing:1px;
+}
+
+@media(max-width:900px) {
+  .dashboard { grid-template-columns:1fr 1fr; }
+  .center { grid-column:1/-1;grid-row:1; }
+  .chat { grid-column:1/-1; }
+}
+
+@media(max-width:600px) {
+  header { padding:20px 5%; }
+  .logo { font-size:22px; }
+  main { padding:25px 14px 45px; }
+  .dashboard,.lower { grid-template-columns:1fr; }
+  .center,.chat { grid-column:1; }
+  .core { width:220px;height:220px; }
+  .core-center { width:100px;height:100px; }
+  .topline { font-size:8px; }
+  .panel { padding:21px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="activation">
+  <div class="activation-inner">
+    <div class="activation-core"></div>
+    <div class="activation-title">ECHO</div>
+    <div class="activation-text">
+      PERSONAL INTELLIGENCE SYSTEM<br><br>
+      TAP TO INITIALIZE ECHO<br>
+      MICROPHONE PERMISSION REQUIRED
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="logo">
+    ECHO
+    <small>PERSONAL INTELLIGENCE SYSTEM</small>
+  </div>
+  <div class="system-status">
+    <span class="dot"></span>
+    <span id="headerStatus">STANDBY</span>
+  </div>
+</header>
+
+<main>
+
+  <div class="topline">
+    <span>COMMAND CENTER // ECHO 5.0</span>
+    <span class="clock" id="clock">00:00:00</span>
+  </div>
+
+  <div class="dashboard">
+
+    <section class="panel">
+      <div class="panel-title">SYSTEM DIAGNOSTICS</div>
+      <div class="metric"><span>CORE</span><span>ONLINE</span></div>
+      <div class="metric"><span>VOICE OUTPUT</span><span id="voiceStatus">READY</span></div>
+      <div class="metric"><span>VOICE INPUT</span><span id="micStatus">BLOCKED / UNKNOWN</span></div>
+      <div class="metric"><span>AI ENGINE</span><span>LOCAL MODE</span></div>
+      <div class="metric"><span>INTERFACE</span><span>ACTIVE</span></div>
+    </section>
+
+    <section class="panel center">
+      <div class="panel-title">NEURAL INTERFACE</div>
+
+      <div class="core" id="core">
+        <div class="ring one"></div>
+        <div class="ring two"></div>
+        <div class="ring three"></div>
+        <div class="core-center"></div>
+      </div>
+
+      <div class="core-label" id="coreLabel">ECHO</div>
+      <div class="core-subtitle" id="coreSubtitle">
+        Awaiting initialization
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">TASK MANAGEMENT</div>
+      <div class="task-input">
+        <input id="taskInput" placeholder="Enter a task...">
+        <button onclick="addTask()">ADD</button>
+      </div>
+      <div id="tasks"></div>
+    </section>
+
+  </div>
+
+  <div class="lower">
+
+    <section class="panel">
+      <div class="panel-title">VOICE PERMISSIONS</div>
+
+      <div class="metric">
+        <span>MICROPHONE</span>
+        <span id="permissionStatus">NOT CHECKED</span>
+      </div>
+
+      <p class="permission-help">
+        Enable microphone access to speak naturally with ECHO.
+        If access has been blocked, use the instructions below to change
+        your iPhone browser permissions.
+      </p>
+
+      <button class="permission-button" onclick="enableMicrophone()">
+        ENABLE MICROPHONE
+      </button>
+
+      <div id="permissionMessage" class="permission-message">
+        Waiting for permission check.
+      </div>
+
+      <div style="margin-top:20px">
+        <div class="panel-title">IPHONE SAFARI SETTINGS</div>
+        <p class="permission-help">
+          1. Open iPhone Settings.<br>
+          2. Go to Apps → Safari → Microphone.<br>
+          3. Choose Allow.<br>
+          4. Return to ECHO and reload the website.<br><br>
+          If you use another browser, check that browser's microphone
+          permission in iPhone Settings.
+        </p>
+        <button onclick="showSettingsHelp()" style="width:100%">
+          SHOW SETTINGS INSTRUCTIONS
+        </button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">SYSTEM ACTIVITY</div>
+      <div class="metric"><span>DATE</span><span id="date">--</span></div>
+      <div class="metric"><span>LOCAL TIME</span><span id="time">--</span></div>
+      <div class="metric"><span>VOICE MODE</span><span id="mode">NOT INITIALIZED</span></div>
+      <div class="metric"><span>LISTENING</span><span id="listeningStatus">OFF</span></div>
+    </section>
+
+    <section class="panel chat">
+      <div class="panel-title">PERSONAL ASSISTANT // LIVE TRANSMISSION</div>
+
+      <div class="messages" id="messages">
+        <div class="message">
+          <div class="sender">ECHO SYSTEM</div>
+          Voice interface awaiting initialization.
+        </div>
+      </div>
+
+      <div class="input-row">
+        <input id="chatInput" placeholder="Type a message..."
+          onkeydown="if(event.key==='Enter')sendTypedMessage()">
+        <button onclick="sendTypedMessage()">SEND</button>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<div class="footer">
+  ECHO INTELLIGENCE SYSTEM // ONLINE
+</div>
+
+<script>
+
+/* CLOCK */
+
+function updateClock(){
+  const now=new Date();
+
+  document.getElementById("clock").textContent=
+    now.toLocaleTimeString([], {hour12:false});
+
+  document.getElementById("time").textContent=
+    now.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});
+
+  document.getElementById("date").textContent=
+    now.toLocaleDateString([], {
+      month:"short",day:"numeric",year:"numeric"
+    });
+}
+
+setInterval(updateClock,1000);
+updateClock();
+
+
+/* CHAT */
+
+function addMessage(type,text){
+  const box=document.getElementById("messages");
+  const item=document.createElement("div");
+
+  item.className="message "+(type==="user"?"user":"");
+
+  const sender=document.createElement("div");
+  sender.className="sender";
+  sender.textContent=type==="user"?"YOU":"ECHO";
+
+  const content=document.createElement("div");
+  content.textContent=text;
+
+  item.appendChild(sender);
+  item.appendChild(content);
+  box.appendChild(item);
+  box.scrollTop=box.scrollHeight;
+}
+
+
+/* VOICE SYSTEM */
+
+let initialized=false;
+let speaking=false;
+let listening=false;
+let shouldListen=false;
+let recognition=null;
+let restartTimer=null;
+
+const SpeechRecognition=
+  window.SpeechRecognition || window.webkitSpeechRecognition;
+
+if(SpeechRecognition){
+  recognition=new SpeechRecognition();
+  recognition.lang="en-US";
+  recognition.continuous=false;
+  recognition.interimResults=false;
+
+  recognition.onstart=()=>{
+    listening=true;
+
+    document.getElementById("micStatus").textContent="LISTENING";
+    document.getElementById("listeningStatus").textContent="ACTIVE";
+    document.getElementById("core").classList.add("listening");
+    document.getElementById("coreLabel").textContent="LISTENING";
+    document.getElementById("coreSubtitle").textContent="Speak naturally";
+    document.getElementById("headerStatus").textContent="VOICE ACTIVE";
+  };
+
+  recognition.onresult=(event)=>{
+    const words=event.results[0][0].transcript;
+    addMessage("user",words);
+    processCommand(words);
+  };
+
+  recognition.onerror=(event)=>{
+    listening=false;
+
+    document.getElementById("core").classList.remove("listening");
+    document.getElementById("micStatus").textContent="RETRYING";
+    document.getElementById("listeningStatus").textContent="RETRYING";
+
+    if(event.error==="not-allowed" ||
+       event.error==="service-not-allowed"){
+      shouldListen=false;
+
+      document.getElementById("permissionStatus").textContent="BLOCKED";
+      document.getElementById("permissionMessage").textContent=
+        "Microphone blocked. Open iPhone Settings and allow microphone access for your browser.";
+
+      document.getElementById("coreSubtitle").textContent=
+        "Microphone permission required";
+
+      addMessage("echo","I cannot access the microphone, sir. Please enable microphone permission in your browser settings.");
+      return;
+    }
+
+    if(event.error==="network"){
+      addMessage("echo","Speech recognition needs an internet connection.");
+    }
+
+    if(shouldListen) scheduleListening();
+  };
+
+  recognition.onend=()=>{
+    listening=false;
+    document.getElementById("core").classList.remove("listening");
+
+    if(shouldListen && initialized && !speaking){
+      scheduleListening();
+    }
+  };
+}
+
+
+/* MICROPHONE PERMISSION BUTTON */
+
+async function enableMicrophone(){
+  const message=document.getElementById("permissionMessage");
+  const status=document.getElementById("permissionStatus");
+
+  if(!navigator.mediaDevices ||
+     !navigator.mediaDevices.getUserMedia){
+    message.textContent=
+      "Microphone access requires a secure HTTPS website. Open your GitHub Pages HTTPS address.";
+    status.textContent="UNAVAILABLE";
+    return;
+  }
+
+  message.textContent="Requesting microphone permission...";
+
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({
+      audio:true
+    });
+
+    stream.getTracks().forEach(track=>track.stop());
+
+    status.textContent="PERMITTED";
+    document.getElementById("micStatus").textContent="PERMITTED";
+
+    message.textContent=
+      "Microphone access granted. Reload ECHO, then tap the activation screen.";
+
+    addMessage("echo","Microphone access is now permitted, sir.");
+
+  }catch(error){
+
+    status.textContent="BLOCKED";
+
+    if(error.name==="NotAllowedError" ||
+       error.name==="PermissionDeniedError"){
+      message.textContent=
+        "Access denied. Open iPhone Settings → Apps → Safari → Microphone and choose Allow. If using another browser, change that browser's microphone permission.";
+    }else if(error.name==="NotFoundError"){
+      message.textContent=
+        "No microphone was detected.";
+    }else{
+      message.textContent=
+        "Could not access microphone: "+error.name+". Check browser permissions and try again.";
+    }
+  }
+}
+
+function showSettingsHelp(){
+  document.getElementById("permissionMessage").textContent=
+    "On iPhone: Settings → Apps → Safari → Microphone → Allow. Also check Settings → Privacy & Security → Microphone if needed. Then reload ECHO.";
+}
+
+
+/* AUTOMATIC LISTENING */
+
+function scheduleListening(){
+  clearTimeout(restartTimer);
+
+  if(!initialized || !shouldListen ||
+     speaking || listening || !recognition){
+    return;
+  }
+
+  restartTimer=setTimeout(()=>{
+    if(!initialized || !shouldListen ||
+       speaking || listening) return;
+
+    try{
+      recognition.start();
+    }catch(error){
+      scheduleListening();
+    }
+  },800);
+}
+
+function startListening(){
+  if(!recognition){
+    document.getElementById("coreSubtitle").textContent=
+      "Speech recognition unsupported";
+    addMessage("echo","Speech recognition is not supported in this browser, sir.");
+    return;
+  }
+
+  shouldListen=true;
+  scheduleListening();
+}
+
+
+/* SPEECH OUTPUT */
+
+function speak(text){
+  if(!("speechSynthesis" in window)){
+    addMessage("echo","Voice output is unavailable.");
+    return;
+  }
+
+  shouldListen=false;
+
+  if(recognition && listening){
+    try{recognition.stop()}catch(error){}
+  }
+
+  window.speechSynthesis.cancel();
+
+  const utterance=new SpeechSynthesisUtterance(text);
+
+  utterance.lang="en-GB";
+  utterance.rate=.91;
+  utterance.pitch=.85;
+  utterance.volume=1;
+
+  const voices=window.speechSynthesis.getVoices();
+
+  const british=voices.find(v=>
+    v.lang && v.lang.toLowerCase().startsWith("en-gb")
+  );
+
+  if(british) utterance.voice=british;
+
+  utterance.onstart=()=>{
+    speaking=true;
+    document.getElementById("core").classList.add("talking");
+    document.getElementById("coreLabel").textContent="SPEAKING";
+    document.getElementById("voiceStatus").textContent="ACTIVE";
+    document.getElementById("coreSubtitle").textContent="Voice transmission active";
+  };
+
+  utterance.onend=()=>{
+    speaking=false;
+    document.getElementById("core").classList.remove("talking");
+    document.getElementById("coreLabel").textContent="ECHO";
+    document.getElementById("voiceStatus").textContent="READY";
+    document.getElementById("coreSubtitle").textContent="Listening for your command";
+
+    if(initialized){
+      shouldListen=true;
+      scheduleListening();
+    }
+  };
+
+  utterance.onerror=()=>{
+    speaking=false;
+    document.getElementById("core").classList.remove("talking");
+
+    if(initialized){
+      shouldListen=true;
+      scheduleListening();
+    }
+  };
+
+  window.speechSynthesis.speak(utterance);
+}
+
+
+/* INITIALIZATION */
+
+document.getElementById("activation").addEventListener("click",()=>{
+  if(initialized)return;
+
+  initialized=true;
+
+  document.getElementById("activation").style.display="none";
+  document.getElementById("headerStatus").textContent="INITIALIZING";
+  document.getElementById("mode").textContent="AUTOMATIC VOICE";
+
+  const greeting="Welcome back sir, how may I assist you?";
+
+  addMessage("echo",greeting);
+  speak(greeting);
+});
+
+
+/* COMMAND ENGINE */
+
+function processCommand(raw){
+  const command=raw.toLowerCase().trim();
+  let response="";
+
+  if(command.includes("what time") || command==="time"){
+    response="The current time is "+
+      new Date().toLocaleTimeString([],{
+        hour:"numeric",minute:"2-digit"
+      })+", sir.";
+  }
+
+  else if(command.includes("date") || command.includes("what day")){
+    response="Today is "+
+      new Date().toLocaleDateString([],{
+        weekday:"long",month:"long",day:"numeric",year:"numeric"
+      })+".";
+  }
+
+  else if(command.includes("hello") ||
+          command.includes("hey echo") ||
+          command==="hi"){
+    response="Hello sir. I am online and ready.";
+  }
+
+  else if(command.includes("how are you")){
+    response="All systems are operating normally, sir.";
+  }
+
+  else if(command.includes("who are you") ||
+          command.includes("your name")){
+    response="I am ECHO, your personal intelligence assistant.";
+  }
+
+  else if(command.includes("help") ||
+          command.includes("what can you do")){
+    response="I can tell you the time and date, manage your tasks, and respond to basic commands. My full AI connection still needs to be configured.";
+  }
+
+  else if(command.includes("list tasks") ||
+          command.includes("my tasks")){
+    const tasks=getTasks();
+
+    response=tasks.length
+      ?"Your tasks are: "+tasks.map(t=>t.text).join(". ")
+      :"You have no tasks at the moment, sir.";
+  }
+
+  else if(command.startsWith("add task ")){
+    const task=raw.substring(9).trim();
+
+    if(task){
+      saveTask(task);
+      renderTasks();
+      response="I have added "+task+" to your task list.";
+    }else{
+      response="Please tell me what task to add.";
+    }
+  }
+
+  else if(command.includes("stop listening")){
+    shouldListen=false;
+
+    if(recognition && listening){
+      recognition.stop();
+    }
+
+    response="Voice listening paused, sir.";
+  }
+
+  else if(command.includes("start listening") ||
+          command.includes("listen again")){
+    response="Voice listening is reactivating, sir.";
+    addMessage("echo",response);
+
+    shouldListen=true;
+    scheduleListening();
+    return;
+  }
+
+  else if(command.includes("stop talking") ||
+          command.includes("be quiet")){
+    window.speechSynthesis.cancel();
+    return;
+  }
+
+  else{
+    response="I heard you, sir. My full AI intelligence connection is not configured yet, so I cannot answer that question properly.";
+  }
+
+  addMessage("echo",response);
+  speak(response);
+}
+
+
+/* TYPED CHAT */
+
+function sendTypedMessage(){
+  const input=document.getElementById("chatInput");
+  const message=input.value.trim();
+
+  if(!message)return;
+
+  addMessage("user",message);
+  input.value="";
+  processCommand(message);
+}
+
+
+/* TASK MANAGER */
+
+function getTasks(){
+  try{
+    return JSON.parse(localStorage.getItem("echoTasks")||"[]");
+  }catch(error){
+    return [];
+  }
+}
+
+function saveTask(text){
+  const tasks=getTasks();
+
+  tasks.push({
+    text,
+    done:false,
+    id:Date.now()+Math.random()
+  });
+
+  localStorage.setItem("echoTasks",JSON.stringify(tasks));
+}
+
+function addTask(){
+  const input=document.getElementById("taskInput");
+  const text=input.value.trim();
+
+  if(!text)return;
+
+  saveTask(text);
+  input.value="";
+  renderTasks();
+}
+
+function toggleTask(id){
+  const tasks=getTasks().map(task=>{
+    if(task.id===id)task.done=!task.done;
+    return task;
+  });
+
+  localStorage.setItem("echoTasks",JSON.stringify(tasks));
+  renderTasks();
+}
+
+function deleteTask(id){
+  const tasks=getTasks().filter(task=>task.id!==id);
+
+  localStorage.setItem("echoTasks",JSON.stringify(tasks));
+  renderTasks();
+}
+
+function renderTasks(){
+  const container=document.getElementById("tasks");
+  container.innerHTML="";
+
+  const tasks=getTasks();
+
+  if(!tasks.length){
+    container.textContent="No tasks currently assigned.";
+    container.style.color="#7895aa";
+    container.style.fontSize="12px";
+    return;
+  }
+
+  container.style.color="";
+
+  tasks.forEach(task=>{
+    const row=document.createElement("div");
+    row.className="task"+(task.done?" done":"");
+
+    const label=document.createElement("span");
+    label.textContent=task.text;
+    label.onclick=()=>toggleTask(task.id);
+
+    const remove=document.createElement("button");
+    remove.textContent="X";
+    remove.onclick=()=>deleteTask(task.id);
+
+    row.appendChild(label);
+    row.appendChild(remove);
+    container.appendChild(row);
+  });
+}
+
+document.getElementById("taskInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter")addTask();
+});
+
+renderTasks();
+
+</script>
+</body>
+</html>
+
